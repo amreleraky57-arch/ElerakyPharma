@@ -8,7 +8,7 @@
 - An additional in-process test used PostgreSQL in single-user mode with a temporary test driver. It checked unauthorized reads, invalid credentials, three-image switching, category filters, draft image restrictions, protected image deletion and logout invalidation. The administration overview fit 320, 390 and 1280 pixels.
 - Chrome rendered all eight general pages per language at 320, 390, 768, 1024, 1280 and 1440 CSS pixels using a local production request harness. No horizontal overflow was detected. Sixteen distinct document titles, direction, one main heading per page and canonical URLs were checked. The additional product detail route was exercised with temporary records in both languages.
 - Checked 43 distinct navigation and contact targets across the general pages. Local destinations returned 200. Telephone, WhatsApp destinations and supplied Maps URL matched. Checked the language cookie, mobile navigation, dynamic quantity and message encoding. No outgoing messages, phone calls or orders were made.
-- Verified 24 category links and their WhatsApp text, search, category persistence across language changes and the homepage at six widths in both languages.
+- Verified 24 category links and their WhatsApp text, multi-item inquiry selection and reset, bilingual guide search, category persistence across language changes and the homepage at six widths in both languages.
 
 ## Boundaries
 

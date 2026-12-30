@@ -9,6 +9,8 @@ The mark is a geometric E made of three diagonally cut horizontal strokes. The s
 | public/og-source.svg and public/og.png | Social sharing artwork, 1200 × 630 |
 | public/hero768.webp and public/hero1536.webp | Generated brand still life for small and large screens |
 
+The product guide uses a separate 4 × 3 sheet in public/guide.webp. Its images are generated examples only. Never use them to represent actual units for sale.
+
 The 4 × 3 grid in public/categories.webp supplies twelve generated, unbranded category illustrations. The tile order is mapped by slug in lib/departments.ts.
 
 Leave at least one bar’s height of clear space around the symbol. Keep the logo upright in both languages. Use white artwork on dark forest backgrounds. The illustration depicts a packaging concept. It is not evidence of actual merchandise, branded packaging, availability or the premises.

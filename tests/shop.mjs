@@ -19,19 +19,36 @@ try{
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
    if(process.env.QA_DIR)await page.screenshot({path:process.env.QA_DIR+'/'+lang+width+'.jpg',quality:85});
   }
+  assert.equal(await page.locator('.guide-item').count(),4);
   await page.locator('.expand-shop').click();
   assert.equal(await page.locator('.department').count(),12);
   const links=await page.locator('.department').evaluateAll(nodes=>nodes.map(a=>[a.href,a.textContent.trim()]));
   assert.equal(new Set(links.map(([u])=>u)).size,12);
   for (const [u,title] of links){
    const r=await page.request.get(u);assert.equal(r.status(),200);
-   const html=await r.text();assert.ok(html.includes(encodeURIComponent(title)),title);
+   const html=await r.text();assert.ok(html.includes('guide-item')&&html.includes('wa.me/201226394885'),title);
   }
   await page.locator('.department').last().click();
   await page.locator('.chosen h2').waitFor();
   assert.equal(await page.locator('.chosen h2').innerText(),links.at(-1)[1]);
   await page.locator('.language-switch').click();await page.waitForURL('**/'+(lang==='ar'?'en':'ar')+'/products?category=fragrance');
   await page.locator('.clear-category').click();await page.locator('.department').first().waitFor();
+  const cards=page.locator('.guide-item');
+  assert.equal(await cards.count(),12);
+  await cards.nth(0).locator('input').check();
+  await cards.nth(1).locator('input').check();
+  const message=new URL(await page.locator('.guide-bar a').getAttribute('href')).searchParams.get('text');
+  for(const card of [0,1])assert.ok(message.includes(await cards.nth(card).locator('strong').innerText()));
+  await page.locator('.guide-bar button').click();
+  assert.equal(await page.locator('.guide-bar').count(),0);
+  await page.locator('#search').fill('شامبو');
+  assert.equal(await cards.count(),1);
+  await page.locator('#search').fill('');
+  for (const width of [320,390,768,1280]){
+   await page.setViewportSize({width,height:900});
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
+   if(process.env.QA_DIR)await page.screenshot({path:process.env.QA_DIR+'/guide'+lang+width+'.jpg'});
+  }
   await page.locator('.nav-search[aria-haspopup]').click();await page.locator('dialog input').fill('الام والطفل');
   await page.locator('dialog a[data-match]').click();await page.waitForURL('**/products?category=mother-baby');
   assert.equal(await page.locator('.catalog-filters select').inputValue(),'mother-baby');

@@ -229,3 +229,29 @@ html[lang=ar] .copy h1{font-size:clamp(3.2rem,4.75vw,4.6rem);line-height:1.19;le
  .department,[lang=ar] .department{font-size:.84rem}
  .shop-heading h2{font-size:1.09rem}
 }
+
+.guide{padding-block:32px 48px}
+.guide .shop-heading{margin-bottom:8px}
+.guide>p{font-size:15px;color:#47685d;line-height:1.7;margin:0 0 22px}
+.guide-item{border:1px solid #dce8e2;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:white}
+.guide-item:has(:checked){border-color:#087f5b;box-shadow:0 0 0 1px #087f5b}
+.guide-item label{position:relative;cursor:pointer;flex:1;display:block}
+.guide-art{display:block;aspect-ratio:1;background:#f8f6f2 url('/guide.webp') no-repeat;background-size:400% 300%}
+.guide-item input{position:absolute;top:12px;inset-inline-end:12px;width:21px;height:21px;accent-color:#087f5b;cursor:pointer;margin:0}
+.guide-item small,.guide-item strong{display:block;padding-inline:16px}
+.guide-item small{margin-top:14px;font-size:13px;color:#507466}
+.guide-item strong{font-size:19px;color:#123e34;margin:5px 0 14px}
+.guide-item a,.guide-bar{display:flex;align-items:center;justify-content:center;gap:7px}
+.guide-item a{margin:0 14px 14px;padding:11px 2px;border-radius:10px;background:#e7f6ef;color:#046549;font-size:15px;font-weight:700}
+.guide-item a:hover{background:#d1f0e1}
+.guide-bar{position:sticky;bottom:15px;width:fit-content;margin:18px auto 0;background:white;border-radius:17px;padding:8px;box-shadow:0 5px 30px #00382d24;z-index:4}
+.guide-bar button{background:none;border:0;padding:8px;color:#175346;cursor:pointer}
+@media(max-width:600px){
+.guide{padding-block:18px 30px}
+.guide>p{font-size:14px}
+.guide-item strong,.guide-item small{padding-inline:10px}
+.guide-item strong{font-size:16px}
+.guide-item a{margin:0 7px 8px;font-size:12px}
+.guide-bar{bottom:80px;font-size:12px}
+.guide-bar .button{font-size:12px;padding:9px}
+}

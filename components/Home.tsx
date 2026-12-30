@@ -1,3 +1,4 @@
+import {HomeGuide} from './Guide';
 import Link from 'next/link';
 import { MapPin, Navigation, ShoppingBag, FileText, MessageCircle, MapPinned, ChevronRight, ChevronLeft } from 'lucide-react';
 import { Departments } from './Departments';
@@ -19,7 +20,7 @@ export function Home({lang,settings,products,categories,offers,services,banners,
   {title:s.visit,desc:ar?'اعرف الطريق على خرائط جوجل':'Get directions on Google Maps',icon:MapPinned,href:settings.maps}
  ];
  const why=[{title:s.why1,desc:s.why1Text},{title:s.why2,desc:s.why2Text},{title:s.why3,desc:s.why3Text}];
- const featured=products.filter(p=>p.featured).slice(0,4);
+ const featured=[...products].sort((a,b)=>Number(b.featured)-Number(a.featured)).slice(0,4);
  return <>
   <section className="welcome">
    {banner?.data.image ? <div className="campaign"><MediaImage id={banner.data.image} alt={title} sizes="(max-width: 760px) 100vw, 50vw" priority/></div> :
@@ -34,13 +35,14 @@ export function Home({lang,settings,products,categories,offers,services,banners,
    </div>
   </section>
   <Departments lang={lang} items={categories} home/>
+  {!products.length&&<HomeGuide lang={lang} phone={settings.phone} categories={categories} products={products}/>}
   <section className="quick shell">
    <h2>{ar?'كيف نقدر نساعدك؟':'How can we help?'}</h2>
    <div className="shortcuts">{cards.map(({title,desc,icon:Icon,href})=><a key={title} href={href} target="_blank" rel="noreferrer">
     <i><Icon size={29} strokeWidth={1.65}/></i><div><h3>{title}</h3><p>{desc}</p></div><More size={20}/>
    </a>)}</div>
   </section>
-  {featured.length>0&&<section className="section soft-section"><div className="shell"><div className="section-heading"><div><div className="section-kicker">{lang==='ar'?'الكتالوج':'CATALOG'}</div><h2>{s.featured}</h2></div><TextLink href={route(lang,'products')}>{s.allProducts}</TextLink></div>
+  {featured.length>0&&<section className="section soft-section"><div className="shell"><div className="section-heading"><div><div className="section-kicker">{lang==='ar'?'الكتالوج':'CATALOG'}</div><h2>{featured.every(p=>p.featured)?s.featured:s.products}</h2></div><TextLink href={route(lang,'products')}>{s.allProducts}</TextLink></div>
    {featured.length ? <div className="product-grid">{featured.map(p=><ProductCard key={p.id} entry={p} lang={lang}/>)}</div> : <div className="inline-empty"><p>{s.emptyProducts}</p><WAButton lang={lang} settings={settings} className="button button-outline"/></div>}
   </div></section>}
   {offers.length>0&&<section className="section compact-section"><div className="shell"><div className="section-heading"><h2>{s.currentOffers}</h2><TextLink href={route(lang,'offers')}>{s.offer}</TextLink></div>

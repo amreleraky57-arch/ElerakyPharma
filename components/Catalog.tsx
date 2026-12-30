@@ -1,4 +1,5 @@
 'use client';
+import {Guide,guideItems} from './Guide';
 import { Departments,CategoryPhoto } from './Departments';
 import {departmentOrder, normalize} from '@/lib/departments';
 import { useState } from 'react';
@@ -22,6 +23,7 @@ export function Catalog({lang,products,categories,phone,initialCategory=''}:{lan
  const name=selected?localized(selected.data,'name',lang):'';
  const filtered=products.filter(p=>(!category||p.data.category===category)&&normalize([p.data.name_en,p.data.name_ar,p.data.description_en,p.data.description_ar].join(' ')).includes(term));
  const options=category?[]:categories.filter(c=>normalize(c.data.name_ar+' '+c.data.name_en).includes(term));
+ const topics=guideItems(categories,products,term,category);
  const message=selected?(ar?'مرحبًا، أود الاستفسار عن منتجات فئة '+name+' والأسعار والتوافر.':'Hello, could I ask about prices and availability in '+name+'?'):inquiry(lang,'general');
  function select(slug:string){
   setCategory(slug);setQuery('');
@@ -38,8 +40,9 @@ export function Catalog({lang,products,categories,phone,initialCategory=''}:{lan
    <button className="clear-category" type="button" onClick={()=>select('')}>{ar?'كل الفئات':'All categories'}</button>
   </div>}
   {filtered.length>0&&<div className="product-grid">{filtered.map(p=><ProductCard key={p.id} entry={p} lang={lang}/>)}</div>}
+  <Guide key={category+term} items={topics} lang={lang} phone={phone}/>
   {options.length>0&&<Departments items={options} lang={lang}/>}
-  {!filtered.length&&<div className="empty-state" aria-live="polite">
+  {!filtered.length&&!topics.length&&<div className="empty-state" aria-live="polite">
    <p>{term&&!options.length?s.noResults:selected?(ar?'لم تُنشر منتجات في هذه الفئة بعد. اسأل الصيدلي عن المتاح.':'No listings in this category yet. Ask the pharmacist about availability.'):s.emptyProducts}</p>
    <a className="button button-primary" href={whatsapp(phone,message)} target="_blank" rel="noreferrer">{selected?(ar?'استفسر عن هذه الفئة':'Ask about this category'):s.whatsapp}</a>
   </div>}
