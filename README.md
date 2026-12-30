@@ -4,6 +4,15 @@ A bilingual website and content dashboard for Dr. Mohamed El-Eleraky Pharmacy, T
 
 Start with [the Arabic guide](START-AR.md). The hero shows an illustrative brand still life. The design assets and usage notes are in [BRAND.md](BRAND.md). This repository is the portable Next.js edition. Its PostgreSQL data and credentials are independent of the temporary hosted edition.
 
+## Supabase and username login
+
+The public project URL and publishable key are defaults for the Auth client. They cannot create database tables. Never put a database URL, server key or password in a NEXT_PUBLIC variable or commit it.
+
+1. On the server, set DATABASE_URL to the pharmacy project's PostgreSQL **Session pooler** URL on port 5432. Use the encoded database password and set SITE_URL to the app origin. The pharmacy Supabase connection selects the private eleraky schema automatically. If connecting to a local equivalent, set PHARMACY_SCHEMA=eleraky explicitly. Keep the schema out of the Data API. The migration and runtime role must own its tables.
+2. Use AUTH_PROVIDER=local and leave SUPABASE_ADMIN_EMAIL unset for a username without email. Run npm run migrate and npm run supabase:check. The Auth endpoint check and the database check are independent.
+3. Set ADMIN_USERNAME and a fresh ADMIN_PASSWORD of 14–128 characters in a private terminal, run npm run admin:create once and clear the variables. Usernames accept Latin letters, numbers, underscores, periods and dashes. They are case insensitive. There is no default password. A local user is not copied to cloud databases.
+4. Optional email mode replaces username login. Set AUTH_PROVIDER=supabase and SUPABASE_ADMIN_EMAIL to a controlled mailbox. Run npm run supabase:owner only in a private interactive terminal for a new account and confirm the email. The first verified login binds the configured address and Supabase UUID in the app database. Do not reuse an existing local account name.
+
 ## What is included
 
 - English and Arabic public pages with language persistence and RTL layouts.

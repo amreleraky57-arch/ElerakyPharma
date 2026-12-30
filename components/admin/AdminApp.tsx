@@ -18,7 +18,7 @@ async function api(path:string,method='GET',payload?:unknown) {
  const res=await fetch('/api/admin/'+path,{method,headers:payload&&!isForm?{'Content-Type':'application/json'}:undefined,body:payload?(isForm?payload:JSON.stringify(payload)):undefined});
  const data=await res.json();
  const messages:Record<string,string>={
-  'Invalid email or password.':'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
+  'Invalid email or password.':'اسم الدخول أو كلمة المرور غير صحيحة.',
   'Too many attempts. Try again later.':'محاولات كثيرة. حاول لاحقاً.',
   'Check the required fields and formats.':'راجع الحقول المطلوبة وتنسيقها.',
   'Sign in required':'يرجى تسجيل الدخول.',
@@ -35,6 +35,7 @@ async function api(path:string,method='GET',payload?:unknown) {
  return data;
 }
 function Login({configured}:{configured:boolean}) {
+ const [show,setShow]=useState(false);
  const [error,setError]=useState('');const [busy,setBusy]=useState(false);
  async function submit(e:FormEvent<HTMLFormElement>) {
   e.preventDefault();setError('');setBusy(true);
@@ -44,8 +45,8 @@ function Login({configured}:{configured:boolean}) {
  }
  return <div className="admin-login"><div className="login-card"><Brand lang="ar"/><div className="login-heading"><h1>تسجيل الدخول</h1><p>لوحة إدارة صيدلية العراقي</p></div>
   {!configured&&<p className="admin-notice">يلزم إعداد قاعدة البيانات وإنشاء حساب مدير أولاً. راجع دليل التثبيت.</p>}
-  <form onSubmit={submit} className="admin-form"><label className="form-field">البريد الإلكتروني<input name="email" type="email" autoComplete="username" required dir="ltr"/></label>
-   <label className="form-field">كلمة المرور<input name="password" type="password" autoComplete="current-password" required dir="ltr"/></label>
+  <form onSubmit={submit} className="admin-form"><label className="form-field">اسم المستخدم أو البريد الإلكتروني<input name="email" type="text" maxLength={254} autoCapitalize="none" spellCheck={false} autoComplete="username" required dir="ltr"/></label>
+   <div className="form-field"><label htmlFor="login-password">كلمة المرور</label><div className="password-entry"><input id="login-password" name="password" type={show?'text':'password'} autoComplete="current-password" required dir="ltr"/><button type="button" aria-pressed={show} onClick={()=>setShow(!show)}>{show?'إخفاء':'إظهار'}</button></div></div>
    {error&&<p role="alert" className="admin-error">{error}</p>}<button className="admin-primary" disabled={busy||!configured}>{busy?'جارٍ الدخول…':'دخول لوحة الإدارة'}</button></form>
   <a className="admin-back" href="/ar">العودة إلى الموقع</a></div></div>;
 }

@@ -291,3 +291,19 @@ html:has(.guide-dialog[open]){overflow:hidden}
 .guide-bar{bottom:80px;font-size:12px}
 .guide-bar .button{font-size:12px;padding:9px}
 }
+
+@keyframes eleraky-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes eleraky-shade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ .page-body,.welcome .copy,.login-card,.admin-box,.admin-stats{animation:eleraky-enter .32s cubic-bezier(.2,.7,.2,1)}
+ .main-nav.is-open,.search-modal[open],.guide-dialog[open],.guide-bar,.chosen{animation:eleraky-enter .21s ease-out}
+ .search-modal[open]::backdrop,.guide-dialog[open]::backdrop{animation:eleraky-shade .2s ease-out}
+ .department:nth-child(n+7),.product-grid>.product-card,.guide-item{animation:eleraky-shade .25s ease-out}
+ .guide-item,.admin-primary,.admin-sidebar button,.guide-item>a,.main-nav a,.guide-close,.quantity-control button{transition:background-color .18s,color .18s,border-color .2s,box-shadow .22s,transform .22s}
+ .button:active,.guide-item>a:active,.admin-primary:active,.guide-close:active,.quantity-control button:active{transform:scale(.975)}
+ @media(hover:hover){
+  .guide-item:hover{transform:translateY(-3px);box-shadow:0 10px 24px #064e3b10;border-color:#9bcebc}
+  .main-nav a:hover{color:#087f5b}
+  .guide-close:hover,.quantity-control button:not(:disabled):hover{background:#e5f5ed}
+ }
+}

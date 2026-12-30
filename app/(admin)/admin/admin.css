@@ -71,3 +71,9 @@
  .admin-fields,.preview-columns{grid-template-columns:1fr}.admin-stats{grid-template-columns:repeat(2,1fr)}
  .admin-title{align-items:flex-start;flex-direction:column}.admin-row{gap:6px}.media-grid{grid-template-columns:repeat(2,1fr)}
 }
+
+.password-entry{position:relative;direction:ltr}
+.password-entry input{padding-right:72px!important}
+.password-entry button{position:absolute;top:50%;right:6px;transform:translateY(-50%);border:0;border-radius:8px;background:#e5f5ed;color:#064e3b;font-size:13px;padding:5px 10px;cursor:pointer}
+.admin-login .login-card{box-shadow:0 22px 60px #064e3b10;border-radius:24px}
+.login-card input:focus{box-shadow:0 0 0 3px #087f5b18}

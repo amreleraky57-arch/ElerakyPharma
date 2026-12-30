@@ -25,7 +25,7 @@ async function handle(req:Request,ctx:Context) {
  try {
   if (req.method!=='GET' && !sameOrigin(req)) return reply({error:'Invalid origin'},403);
   if (section==='login' && req.method==='POST') {
-   const v=z.object({email:z.string().email().max(254),password:z.string().min(1).max(128)}).parse(await json(req));
+   const v=z.object({email:z.union([z.string().email().max(254),z.string().regex(/^[a-zA-Z][a-zA-Z0-9_.-]{2,39}$/)]),password:z.string().min(1).max(128)}).parse(await json(req));
    const result=await login(v.email.trim().toLowerCase(),v.password,req);
    return result.status===200 ? reply({ok:true}) : reply({error:result.status===429?'Too many attempts. Try again later.':'Invalid email or password.'},result.status);
   }
