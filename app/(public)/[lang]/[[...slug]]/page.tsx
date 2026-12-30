@@ -50,8 +50,7 @@ export default async function PublicPage({params,searchParams}:Props) {
   return <div className="shell page-body"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(productSchema).replace(/</g,'\\u003c')}}/><Link className="back-link" href={route(lang,'products')}><ArrowLeft className="direction-arrow" size={17}/>{s.back}</Link>
    <div className="detail-grid"><ProductGallery data={p.data} lang={lang}/>
     <div><div className="section-kicker">{s.products}</div><h1>{name}</h1><p className="body-large preserve-lines">{localized(p.data,'description',lang)}</p>
-     {p.data.price&&<p className="price-line">{s.price} · <bdi>{p.data.price} EGP</bdi></p>}
-     <ProductInquiry lang={lang} phone={settings.phone} name={name}/></div></div></div>;
+     <ProductInquiry lang={lang} phone={settings.phone} name={name} price={p.data.price}/></div></div></div>;
  }
  if (page==='products') {
   const [products,categories]=await Promise.all([getEntries('products'),getEntries('categories')]);

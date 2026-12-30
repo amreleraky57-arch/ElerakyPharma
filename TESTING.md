@@ -10,6 +10,8 @@
 - Checked 43 distinct navigation and contact targets across the general pages. Local destinations returned 200. Telephone, WhatsApp destinations and supplied Maps URL matched. Checked the language cookie, mobile navigation, dynamic quantity and message encoding. No outgoing messages, phone calls or orders were made.
 - Verified 24 category links and their WhatsApp text, multi-item inquiry selection and reset, bilingual guide search, category persistence across language changes and the homepage at six widths in both languages.
 
+- Opened all 12 guide dialogs in both languages, checked closing and quantity reset, and verified WhatsApp names and quantities. Tested optional prices, Arabic decimal input, preview, rejection of excess decimals and two-unit totals on temporary records.
+
 ## Boundaries
 
 The map destination, telephone ownership, message delivery, S3 integration, analytics collection, domain transfer, regulatory approvals, backup recovery, load limits and a formal accessibility review remain outside these checks. The pharmacy should review the site before public access. No external marketing integrations were activated.

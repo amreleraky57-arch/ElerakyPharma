@@ -1,4 +1,5 @@
 'use client';
+import {Price} from './ProductInquiry';
 import {Guide,guideItems} from './Guide';
 import { Departments,CategoryPhoto } from './Departments';
 import {departmentOrder, normalize} from '@/lib/departments';
@@ -12,7 +13,7 @@ export function ProductCard({entry,lang}:{entry:Entry;lang:Lang}) {
  const s=t(lang); const name=localized(entry.data,'name',lang);
  return <Link className="product-card" href={route(lang,'products/'+entry.slug)}>
   <div className="product-image">{entry.data.image ? <MediaImage id={entry.data.image} alt={name} sizes="(max-width: 760px) 50vw, 25vw"/> : <PackageOpen size={38} strokeWidth={1}/>}</div>
-  <div className="product-info"><h3>{name}</h3>{entry.data.price&&<p>{s.price} · <bdi>{entry.data.price} EGP</bdi></p>}<span className="text-link">{s.details}<ArrowUpRight size={16}/></span></div>
+  <div className="product-info"><h3>{name}</h3><p><Price lang={lang} price={entry.data.price}/></p><span className="text-link">{s.details}<ArrowUpRight size={16}/></span></div>
  </Link>;
 }
 export function Catalog({lang,products,categories,phone,initialCategory=''}:{lang:Lang;products:Entry[];categories:Entry[];phone:string;initialCategory?:string}){

@@ -112,7 +112,7 @@ function Entries({kind}:{kind:Kind}) {
    <label className="form-field">الترتيب<input type="number" min="0" max="9999" value={draft.sort_order} onChange={e=>setDraft({...draft,sort_order:Number(e.target.value)})}/></label>
    <label className="form-field">الوصف بالعربية<textarea rows={4} value={draft.data.description_ar} onChange={e=>field('description_ar',e.target.value)}/></label>
    <label className="form-field">الوصف بالإنجليزية<textarea rows={4} dir="ltr" value={draft.data.description_en} onChange={e=>field('description_en',e.target.value)}/></label>
-   {kind==='products'&&<><label className="form-field">السعر بالجنيه المصري<input dir="ltr" type="number" min="0" max="9999999" step="0.01" value={draft.data.price} onChange={e=>field('price',e.target.value)}/></label>
+   {kind==='products'&&<><label className="form-field">السعر بالجنيه المصري<input dir="ltr" inputMode="decimal" pattern="[0-9]{1,7}([.][0-9]{1,2})?" maxLength={10} title="أدخل السعر بالجنيه مع منزلتين عشريتين على الأكثر" value={draft.data.price} onChange={e=>field('price',e.target.value.replace(/[٠-٩۰-۹]/g,d=>String(d.charCodeAt(0)%16)).replace(/٫/g,'.').trim())}/><small>اختياري. اتركه فارغًا لعرض «اسأل عن السعر».</small></label>
     <label className="form-field">الفئة<select value={draft.data.category} onChange={e=>field('category',e.target.value)}><option value="">بدون فئة</option>{categories.map(c=><option key={c.id} value={c.slug}>{c.data.name_ar}</option>)}</select></label></>}
    <label className="form-field">الصورة<select value={draft.data.image} onChange={e=>field('image',e.target.value)}><option value="">بدون صورة</option>{media.map(m=><option key={m.id} value={m.id}>{m.alt_ar || m.alt_en || m.id}</option>)}</select></label>
    {kind==='products'&&(['image2','image3'] as const).map((key,i)=><label className="form-field" key={key}>صورة إضافية {i+1}<select value={draft.data[key]} onChange={e=>field(key,e.target.value)}><option value="">بدون صورة</option>{media.map(m=><option key={m.id} value={m.id}>{m.alt_ar || m.alt_en || m.id}</option>)}</select></label>)}
@@ -122,14 +122,14 @@ function Entries({kind}:{kind:Kind}) {
    {(kind==='products'||kind==='categories')&&<label><input type="checkbox" checked={draft.featured} onChange={e=>setDraft({...draft,featured:e.target.checked})}/> {kind==='products'?'منتج مميز':'فئة مميزة'}</label>}</div>
   {kind==='gallery'&&<p className="muted">أضف صوراً أصلية للواجهة أو المدخل أو الداخل أو الرفوف أو الكاونتر أو الموظفين بإذنهم.</p>}
   {draft.visible&&<div className="admin-checks"><label><input type="checkbox" required checked={reviewed} onChange={e=>setReviewed(e.target.checked)}/> راجعت المحتوى وحصلت على أذونات النشر والموافقات الإعلانية اللازمة. لا أُعلن عن دواء مقيد أو يتطلب وصفة.</label></div>}
-  <details className="admin-preview"><summary><Eye size={17}/> معاينة المحتوى</summary><div className="preview-columns"><div><small>العربية</small><h3>{draft.data.name_ar||'—'}</h3><p>{draft.data.description_ar}</p></div><div dir="ltr"><small>English</small><h3>{draft.data.name_en||'—'}</h3><p>{draft.data.description_en}</p></div></div>
+  <details className="admin-preview"><summary><Eye size={17}/> معاينة المحتوى</summary><div className="preview-columns"><div><small>العربية</small><h3>{draft.data.name_ar||'—'}</h3><p>{draft.data.description_ar}</p>{kind==='products'&&<strong>{draft.data.price?draft.data.price+' ج.م':'اسأل عن السعر'}</strong>}</div><div dir="ltr"><small>English</small><h3>{draft.data.name_en||'—'}</h3><p>{draft.data.description_en}</p>{kind==='products'&&<strong>{draft.data.price?draft.data.price+' EGP':'Ask for price'}</strong>}</div></div>
    {draft.data.image&&<img src={'/media/'+draft.data.image} alt="معاينة"/>}</details>
   <button className="admin-primary" disabled={busy}>{busy?'جارٍ الحفظ…':'حفظ التغييرات'}</button>
  </form>;
  return <div className="admin-box"><div className="admin-box-head"><h2>{label(kind)}</h2><button className="admin-primary" onClick={()=>edit()}><Plus size={17}/> إضافة</button></div>
   {error&&<p className="admin-error" role="alert">{error}</p>}
   {loading?<p>جارٍ التحميل…</p>:rows.length?<div className="admin-table">{rows.map(row=><div className="admin-row" key={row.id}>
-   <div><strong>{row.data.name_ar}</strong><small dir="ltr">{row.data.name_en}</small></div><span className={'status '+(row.visible?'published':'')}>{row.visible?'منشور':'مسودة'}</span>
+   <div><strong>{row.data.name_ar}</strong><small dir="ltr">{row.data.name_en}</small>{kind==='products'&&<small>{row.data.price?row.data.price+' ج.م':'اسأل عن السعر'}</small>}</div><span className={'status '+(row.visible?'published':'')}>{row.visible?'منشور':'مسودة'}</span>
    <div className="row-actions"><a href={'/admin/preview/'+kind+'/'+row.id} target="_blank" rel="noreferrer" aria-label="معاينة"><Eye size={17}/></a><button onClick={()=>edit(row)} aria-label="تعديل"><Pencil size={17}/></button><button onClick={()=>remove(row)} aria-label="حذف"><Trash2 size={17}/></button></div>
   </div>)}</div>:<p className="admin-empty">لا يوجد محتوى بعد. استخدم زر الإضافة للبدء.</p>}</div>;
 }

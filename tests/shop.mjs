@@ -35,6 +35,27 @@ try{
   await page.locator('.clear-category').click();await page.locator('.department').first().waitFor();
   const cards=page.locator('.guide-item');
   assert.equal(await cards.count(),12);
+  const dialog=page.locator('.guide-dialog[open]');
+  for(let i=0;i<12;i++){
+   const card=cards.nth(i);
+   await card.locator('.open-guide').click();
+   await dialog.waitFor();
+   const name=await card.locator('strong').innerText();
+   assert.equal(await dialog.locator('h2').innerText(),name);
+   assert.equal(await dialog.locator('.unit-price .ask-price').count(),1);
+   assert.equal(await dialog.locator('.estimate').count(),0);
+   assert.equal(await dialog.locator('.quantity-control span').innerText(),'1');
+   await dialog.locator('.quantity-control button').last().click();
+   const query=new URL(await dialog.locator('a').getAttribute('href')).searchParams.get('text');
+   assert.ok(query.includes(name)&&query.includes('2'));
+   if(!i)for(const width of [320,390,768,1280]){
+    await page.setViewportSize({width,height:850});
+    assert.ok(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1));
+    if(process.env.QA_DIR)await page.screenshot({path:process.env.QA_DIR+'/detail'+lang+width+'.jpg'});
+   }
+   if(i%2)await page.keyboard.press('Escape');else await dialog.locator('.guide-close').click();
+   await page.locator('.guide-dialog h2').waitFor({state:'detached'});
+  }
   await cards.nth(0).locator('input').check();
   await cards.nth(1).locator('input').check();
   const message=new URL(await page.locator('.guide-bar a').getAttribute('href')).searchParams.get('text');

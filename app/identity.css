@@ -235,7 +235,43 @@ html[lang=ar] .copy h1{font-size:clamp(3.2rem,4.75vw,4.6rem);line-height:1.19;le
 .guide>p{font-size:15px;color:#47685d;line-height:1.7;margin:0 0 22px}
 .guide-item{border:1px solid #dce8e2;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:white}
 .guide-item:has(:checked){border-color:#087f5b;box-shadow:0 0 0 1px #087f5b}
-.guide-item label{position:relative;cursor:pointer;flex:1;display:block}
+.guide-item{position:relative}
+.open-guide{background:white;color:inherit;text-align:start;border:0;font:inherit;padding:0;flex:1;display:flex;flex-direction:column;cursor:pointer}
+.open-guide:focus-visible{outline-offset:-3px}
+.open-guide .guide-art{width:100%}
+.open-guide strong{margin-bottom:3px}
+.open-guide .ask-price,.guide-details{margin-inline:16px;font-size:14px}
+.ask-price{color:#536d63}
+.guide-details{display:flex;align-items:center;gap:4px;color:#076448;font-weight:700;margin-block:10px 14px}
+.open-guide:hover .guide-details{text-decoration:underline}
+html:has(.guide-dialog[open]){overflow:hidden}
+.guide-dialog{border:0;border-radius:24px;padding:0;margin:auto;max-height:90dvh;width:min(900px,94vw);max-width:94vw;color:#103e33;background:white;overscroll-behavior:contain}
+.guide-dialog::backdrop{background:#03251dcc}
+.guide-layout{display:grid;grid-template-columns:45% 55%;align-items:center}
+.guide-visual{text-align:center;background:#faf6f0;align-self:stretch;display:grid;align-content:center;position:relative}
+.guide-visual span:last-child{position:absolute;bottom:12px;inset-inline-start:12px;padding:5px 10px;background:#ffffffed;border-radius:14px;font-size:12px}
+.guide-close{position:sticky;top:12px;inset-inline-start:12px;display:grid;place-items:center;width:40px;height:40px;margin-bottom:-40px;border:0;background:white;color:#073b30;border-radius:50%;box-shadow:0 2px 12px #0002;cursor:pointer;z-index:2}
+.guide-copy{padding:clamp(22px,3vw,40px)}
+.guide-copy h2{margin:8px 0;font-size:clamp(24px,3vw,34px)}
+.guide-copy p{font-size:15px;line-height:1.7;color:#49665c}
+.product-inquiry{align-items:stretch;width:100%}
+.unit-price,.quantity-row,.estimate{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.unit-price{padding-top:14px;border-top:1px solid #dde8e2}
+.estimate{padding:12px;border-radius:12px;background:#ecf8f0}
+.money{font-weight:700;color:#006749;font-variant-numeric:tabular-nums}
+.product-inquiry .money{font-size:20px}
+.product-inquiry .muted{font-size:13px}
+.quantity-control button{width:42px;height:42px}
+.quantity-control button:disabled{opacity:.4}
+@media(max-width:700px){
+.guide-layout{grid-template-columns:100%}
+.guide-visual .guide-art{width:min(58vw,28dvh);margin:auto}
+.guide-visual span:last-child{bottom:4px;inset-inline-start:5px;font-size:11px}
+.guide-copy{padding:16px 18px}
+.guide-copy p{font-size:14px}
+.open-guide .ask-price,.guide-details{margin-inline:10px;font-size:13px}
+.guide-dialog{border-radius:18px}
+}
 .guide-art{display:block;aspect-ratio:1;background:#f8f6f2 url('/guide.webp') no-repeat;background-size:400% 300%}
 .guide-item input{position:absolute;top:12px;inset-inline-end:12px;width:21px;height:21px;accent-color:#087f5b;cursor:pointer;margin:0}
 .guide-item small,.guide-item strong{display:block;padding-inline:16px}

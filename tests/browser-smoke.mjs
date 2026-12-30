@@ -37,6 +37,18 @@ try {
  }
  await page.goto(base+'/admin');await page.locator('input[name=email]').fill(email);await page.locator('input[name=password]').fill(password);
  await page.getByRole('button',{name:'دخول لوحة الإدارة'}).click();await page.getByText('نظرة عامة').first().waitFor();
+ await page.getByRole('button',{name:'إدارة المنتجات'}).click();
+ await page.getByRole('button',{name:'إضافة',exact:true}).click();
+ const priceInput=page.locator('input[inputmode=decimal]');
+ await priceInput.fill('١٢٫٥٠');
+ assert.equal(await priceInput.inputValue(),'12.50');
+ assert.ok(await priceInput.evaluate(el=>el.checkValidity()));
+ await page.locator('.admin-preview summary').click();
+ await page.locator('.admin-preview').getByText('12.50 EGP').waitFor();
+ await priceInput.fill('12.345');
+ assert.equal(await priceInput.evaluate(el=>el.checkValidity()),false);
+ await priceInput.fill('');
+ await page.locator('.admin-preview').getByText('Ask for price').waitFor();
  assert.equal((await call('products','POST',{slug:'invalid'})).status,400);
  assert.equal((await call('products','POST',{...draft('unreviewed'),reviewed:false})).status,400);
  const rejected=await context.request.post(base+'/api/admin/products',{headers:{Origin:'https://example.invalid'},data:{}});
@@ -45,7 +57,11 @@ try {
  const product=await create('products',draft('products',{category:category.slug,price:'12.50'}));
  assert.equal((await call('categories/'+category.id,'DELETE')).status,409);
  await page.goto(base+'/en/products');await page.getByPlaceholder('Search products').fill('Test fixture products');
- await page.getByText('Test fixture products').first().click();await page.getByRole('button',{name:'+'}).click();
+ assert.equal(await page.locator('.product-card .money').first().innerText(),'12.50 EGP');
+ await page.getByText('Test fixture products').first().click();
+ await page.getByRole('button',{name:'Increase quantity'}).click();
+ assert.equal(await page.locator('.unit-price .money').innerText(),'12.50 EGP');
+ assert.equal(await page.locator('.estimate .money').innerText(),'25.00 EGP');
  assert.match(await page.getByRole('link',{name:'Inquire on WhatsApp'}).getAttribute('href'),/quantity%3A%202/);
  const draftEntry=await create('services',{...draft('draft'),visible:false});
  assert.equal((await page.goto(base+'/admin/preview/services/'+draftEntry.id+'?lang=en')).status(),200);
